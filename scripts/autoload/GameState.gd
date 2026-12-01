@@ -48,7 +48,7 @@ const CHARACTER_DATA_PATH := "res://data/characters.json"
 
 ## Ordered list of character IDs as defined in characters.json.
 var character_order: Array[String] = []
-## Live mutable dictionary of all 10 characters keyed by character_id.
+## Live mutable dictionary of all 12 characters keyed by character_id.
 var characters: Dictionary = {}
 
 ## Current in-game day (starts at Day 1).
@@ -71,7 +71,7 @@ func _ready() -> void:
 	load_characters()
 
 
-## Loads all 10 characters from res://data/characters.json into memory.
+## Loads all 12 characters from res://data/characters.json into memory.
 func load_characters() -> void:
 	character_order.clear()
 	characters.clear()
@@ -212,7 +212,7 @@ func mark_act1_intro_completed(char_id: String) -> void:
 	var prog := get_act1_progress()
 	emit_signal("act1_progress_updated", prog["done"], prog["total"])
 
-	# Once all 10 characters are introduced, unlock Act 2: The Meeting.
+	# Once all characters are introduced, unlock Act 2: The Meeting.
 	if current_act == 1 and prog["done"] >= prog["total"] and prog["total"] > 0:
 		current_act = 2
 		emit_signal("act_changed", current_act, get_act_title())

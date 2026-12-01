@@ -1,35 +1,35 @@
 {
-  "id": "act1_divya",
-  "title": "Act 1 • Divya — Central Library Steps",
+  "id": "act1_guru",
+  "title": "Act 1 • Guru — Central Library Steps",
   "start_node": "start",
   "nodes": {
     "start": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
-      "text": "7:15 AM. Library gate innum open aagala, aana en revision checklist already ready.",
+      "speaker_id": "guru",
+      "speaker": "Guru",
+      "text": "7:15 AM. Library gate innum open aagala, aana en 4-color highlighter checklist already ready.",
       "next": "n2"
     },
     "n2": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Thanjavur district topper-aa irundha naal-la irundhu, 'Rank 1 miss aayidumo' nu oru constant bayam.",
       "next": "n3"
     },
     "n3": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Safe-aa 9.5 CGPA eduthu MNC job poganum nu family namburaanga. Risk edukka bayama iruku.",
       "next": "n4"
     },
     "n4": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Aana silasamayam thonudhu... textbook-ku veliyayum ennaala periya vishayam create panna mudiyuma?",
       "next": "choice_1"
     },
     "choice_1": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Notice board-la 'Inter-College Hackathon' flyer iruku. Enna panradhu?",
       "choices": [
         {
@@ -37,7 +37,7 @@
           "next": "n5_safe",
           "effects": {
             "stats": {"grades": 2, "stress": 5},
-            "flags": {"divya_played_safe": true}
+            "flags": {"guru_played_safe": true}
           }
         },
         {
@@ -46,8 +46,8 @@
           "effects": {
             "stats": {"stress": 6, "energy": -5},
             "skills": {"tech": 2, "leadership": 2},
-            "relationships": [{"target": "surya", "delta": 5, "mutual": true}],
-            "flags": {"divya_curious_risk": true}
+            "relationships": [{"target": "pranesh", "delta": 5, "mutual": true}],
+            "flags": {"guru_curious_risk": true}
           }
         },
         {
@@ -59,26 +59,26 @@
           "effects": {
             "stats": {"stress": -4},
             "skills": {"tech": 3, "finance": 2},
-            "flags": {"divya_analytical_edge": true}
+            "flags": {"guru_analytical_edge": true}
           }
         }
       ]
     },
     "n5_safe": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Marks dhan first safety net. Aana manasukulla oru chinna curiosity irukku...",
       "next": "n6"
     },
     "n5_risk": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Wait... indha problem statement-la logic semma interesting-aa irukey!",
       "next": "n6"
     },
     "n6": {
-      "speaker_id": "divya",
-      "speaker": "Divya",
+      "speaker_id": "guru",
+      "speaker": "Guru",
       "text": "Hackathon briefing evening canteen hall-la irukam. One look paathutu varalam, enna thappu?",
       "next": ""
     }

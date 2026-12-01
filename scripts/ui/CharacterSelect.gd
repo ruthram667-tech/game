@@ -1,6 +1,6 @@
 extends Control
 ## Character Select Screen for UNITARYX.
-## Displays all 10 playable students, their stats/skills, and starts the selected day.
+## Displays all 12 playable students, their stats/skills, and starts the selected day.
 
 const DAY_HUB_SCENE := "res://scenes/ui/DayHub.tscn"
 
@@ -58,7 +58,7 @@ func _populate_character_cards() -> void:
 
 func _create_character_card(cid: String, c: Dictionary) -> Button:
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(260, 108)
+	btn.custom_minimum_size = Vector2(250, 96)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 

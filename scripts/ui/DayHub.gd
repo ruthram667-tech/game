@@ -268,7 +268,7 @@ func _on_act1_intro_finished(_dialogue_id: String, effect_logs: Array[String], c
 
 
 func _on_act_changed(new_act: int, act_title: String) -> void:
-	log_output.append_text("\n\n[b][color=#f5a623]★ %s Unlocked![/color][/b] All 10 students are ready to meet!" % act_title)
+	log_output.append_text("\n\n[b][color=#f5a623]★ %s Unlocked![/color][/b] All %d students are ready to meet!" % [act_title, GameState.character_order.size()])
 	if new_act == 2:
 		_refresh_ui()
 

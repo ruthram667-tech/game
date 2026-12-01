@@ -1,6 +1,6 @@
 extends Node
 ## Relationship / Trust System for UNITARYX.
-## Manages the 10x10 trust matrix (0-100) stored directly inside GameState.characters.
+## Manages the 12x12 trust matrix (0-100) stored directly inside GameState.characters.
 
 signal relationship_changed(from_id: String, to_id: String, new_trust: int, label: String)
 
@@ -42,7 +42,7 @@ func modify_trust(from_id: String, to_id: String, delta: int, mutual: bool = fal
 		set_trust(to_id, from_id, reverse_current + delta)
 
 
-## Returns all 9 relationships for a given character as an array of dictionaries.
+## Returns all 11 relationships for a given character as an array of dictionaries.
 func get_all_relationships_for(char_id: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for other_id in GameState.character_order:

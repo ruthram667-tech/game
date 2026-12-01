@@ -1,0 +1,75 @@
+{
+  "id": "act1_shyam",
+  "title": "Act 1 • Shyam — Hostel Gate",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Morning 7 AM-key 6 printout deliveries mudichiten! Oru hostel problem irundha adha ₹50 gig-aa maathalam bro.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Erode-la irundhe second-hand books sell panni dhan pocket money sambadichen. Theory vida execution dhan mukkiyam.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Aana silaper enna 'shortcut guy' nu nenaikiranga. Enakku patience kammi—ellaame udane nadakanum.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "En dream perusu: chinna gigs-a vittutu, campus-la irundhe oru real, scalable company build pannanum!",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Senior oruthar fest banner printing deal-ku urgent-aa aal theduraaru. Enna panradhu?",
+      "choices": [
+        {
+          "text": "Close the deal fast and pocket ₹400 profit.",
+          "next": "n5_hustle",
+          "effects": {
+            "stats": {"energy": -12, "money": 400, "stress": 5},
+            "skills": {"finance": 2, "marketing": 2},
+            "flags": {"shyam_quick_profit": true}
+          }
+        },
+        {
+          "text": "Offer fair pricing and build a long-term contact with the fest committee.",
+          "next": "n5_trust",
+          "effects": {
+            "stats": {"energy": -8, "money": 150, "stress": -4},
+            "skills": {"communication": 2, "leadership": 2},
+            "relationships": [{"target": "parani", "delta": 6, "mutual": true}],
+            "flags": {"shyam_built_trust": true}
+          }
+        }
+      ]
+    },
+    "n5_hustle": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "₹400 cash in hand! Speed dhan en middle name.",
+      "next": "n6"
+    },
+    "n5_trust": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Kammi profit-aa irundhalum next time committee enna dhan first koopidum. Smart move.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Fest committee meeting evening canteen-la iruku! Anga pona periya opportunities kedaikum.",
+      "next": ""
+    }
+  }
+}

@@ -1,35 +1,35 @@
 {
-  "id": "act1_meera",
-  "title": "Act 1 • Meera — Ladies Hostel Courtyard",
+  "id": "act1_thiro",
+  "title": "Act 1 • Thiro — Ladies Hostel Courtyard",
   "start_node": "start",
   "nodes": {
     "start": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Madurai temple gopuram colors-a sketch book-la kondu vara try pannen... aana indha engineering syllabus-la ellame black and white.",
       "next": "n2"
     },
     "n2": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Appa sonnanga: 'Degree mudichitu safe-aa oru IT job po.' Aana en heart full-aa design and UI dhan iruku.",
       "next": "n3"
     },
     "n3": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
-      "text": "Mood off aana yaarkittayum pesa thonadhu. En art-a purinjikira maari oru friend kooda innum kedaikala.",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
+      "text": "Mood off aana yaarkittayum pesa thonadhu. Classmates Comic Sans-la slides podumbodhu enaku BP yerudhu!",
       "next": "n4"
     },
     "n4": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
-      "text": "Oru naal en design-a paathu ellarum 'Idhu Meera work!' nu sollanum. Adhu dhan en dream.",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
+      "text": "Oru naal en design-a paathu ellarum 'Idhu Thiro work!' nu sollanum. Adhu dhan en dream.",
       "next": "choice_1"
     },
     "choice_1": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Canteen notice board-la fest poster design competition iruku. Enna pannalam?",
       "choices": [
         {
@@ -38,8 +38,8 @@
           "effects": {
             "stats": {"stress": -8},
             "skills": {"design": 3},
-            "relationships": [{"target": "priya", "delta": 6, "mutual": true}],
-            "flags": {"meera_submitted_poster": true}
+            "relationships": [{"target": "parani", "delta": 6, "mutual": true}],
+            "flags": {"thiro_submitted_poster": true}
           }
         },
         {
@@ -48,26 +48,26 @@
           "effects": {
             "stats": {"energy": -5, "stress": 6},
             "skills": {"design": 2},
-            "flags": {"meera_perfectionist": true}
+            "flags": {"thiro_perfectionist": true}
           }
         }
       ]
     },
     "n5_bold": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Sari, bayapada vendam. En style-a world-ku kaatuvom!",
       "next": "n6"
     },
     "n5_perfect": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Innum konjam shading venum... aana eppo naan ready aaven nu enake theriyala.",
       "next": "n6"
     },
     "n6": {
-      "speaker_id": "meera",
-      "speaker": "Meera",
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
       "text": "Evening college fest meeting canteen-la nadakudhu nu sonnanga. Poi paapom, yaaravadhu creative-aa irukangala nu.",
       "next": ""
     }

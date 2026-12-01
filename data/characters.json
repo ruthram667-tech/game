@@ -1,13 +1,14 @@
 {
   "characters": [
     {
-      "id": "arjun",
-      "name": "Arjun",
+      "id": "hari",
+      "name": "Hari",
+      "gender": "male",
       "archetype": "The Leader",
       "hometown": "Chennai",
       "accent_color": "#E63946",
-      "tagline": "\"Naan pathukuren!\" — Confident, driven, but struggles with ego.",
-      "personality": "Charismatic, decisive, fiercely competitive, hates losing control.",
+      "tagline": "\"Naan pathukuren!\" — Confident, decisive, ego issues; adjusts his collar even when he has no clue.",
+      "personality": "Charismatic, fiercely competitive, protective of his team, struggles to admit when he's wrong. Habit: adjusts his collar and says 'Naan pathukuren!' in every crisis.",
       "backstory": "Former school pupil leader from Anna Nagar. Everyone expects him to be the boss, but he secretly fears being ordinary.",
       "personal_storyline": "Learning that true leadership means listening, not dominating.",
       "skills": {
@@ -43,18 +44,19 @@
         }
       },
       "relationships": {
-        "karthik": 15, "meera": 15, "priya": 20, "surya": 15,
-        "divya": 15, "vikram": 20, "rohan": 10, "muthu": 15, "bala": 20
+        "ruthra": 15, "harris": 20, "pranesh": 15, "krishna": 10, "darshan": 15,
+        "dharani": 20, "shyam": 15, "thiro": 15, "guru": 15, "parani": 20, "sri": 20
       }
     },
     {
-      "id": "karthik",
-      "name": "Karthik",
+      "id": "ruthra",
+      "name": "Ruthra",
+      "gender": "male",
       "archetype": "The Coder",
       "hometown": "Coimbatore",
       "accent_color": "#2A9D8F",
-      "tagline": "\"Code compile aana podhum.\" — Introvert genius with headphones on.",
-      "personality": "Quiet, analytical, brutally honest about bad logic, loyal once trusted.",
+      "tagline": "\"Code compile aana podhum.\" — Introvert genius, analytical, brutally honest; whispers to his laptop at midnight.",
+      "personality": "Quiet, razor-sharp, impatient with bad logic, deeply loyal once trusted. Habit: whispers 'please work da' to his laptop over midnight black coffee.",
       "backstory": "Built his first app on a second-hand laptop in Peelamedu. Prefers terminals over small talk.",
       "personal_storyline": "Opening up to teammates and trusting people outside his code editor.",
       "skills": {
@@ -90,112 +92,67 @@
         }
       },
       "relationships": {
-        "arjun": 15, "meera": 15, "priya": 10, "surya": 20,
-        "divya": 20, "vikram": 10, "rohan": 10, "muthu": 20, "bala": 15
+        "hari": 15, "harris": 10, "pranesh": 20, "krishna": 10, "darshan": 20,
+        "dharani": 15, "shyam": 15, "thiro": 15, "guru": 20, "parani": 10, "sri": 20
       }
     },
     {
-      "id": "meera",
-      "name": "Meera",
-      "archetype": "The Designer",
-      "hometown": "Madurai",
-      "accent_color": "#9B5DE5",
-      "tagline": "\"Aesthetic illana enaku pidikadhu.\" — Creative, moody, perfectionist.",
-      "personality": "Expressive, sensitive to criticism, fiercely original, easily burned out.",
-      "backstory": "Grew up sketching temple architecture and street posters in Madurai. Joined engineering under family pressure.",
-      "personal_storyline": "Balancing artistic perfection with real-world deadlines.",
+      "id": "harris",
+      "name": "Harris",
+      "gender": "male",
+      "archetype": "The Dreamer",
+      "hometown": "Kanyakumari",
+      "accent_color": "#00BBF9",
+      "tagline": "\"Machan, idhu next unicorn da!\" — Visionary, enthusiastic, zero execution; carries 7 half-written idea notebooks.",
+      "personality": "Optimistic, energetic, easily distracted by shiny new ideas. Habit: carries 7 half-written notebooks and calls every idea 'the next unicorn da!'",
+      "backstory": "Grew up watching the ocean at Kanyakumari, dreaming of building something world-famous. Starts everything, finishes nothing.",
+      "personal_storyline": "Learning grit, focus, and finishing what he starts.",
       "skills": {
-        "tech": 35,
-        "design": 90,
-        "marketing": 55,
-        "finance": 25,
-        "leadership": 40,
-        "communication": 50
-      },
-      "stats": {
-        "energy": 75,
-        "stress": 35,
-        "money": 2800,
-        "grades": 72
-      },
-      "daily_schedule": {
-        "morning": {
-          "location": "Ladies Hostel Courtyard",
-          "activity": "Sketching UI concepts in her dot-grid notebook."
-        },
-        "classes": {
-          "location": "Design & Drawing Studio",
-          "activity": "Doodling wireframes in the margins of lecture notes."
-        },
-        "evening": {
-          "location": "Banyan Tree Lawn",
-          "activity": "Observing campus life for visual inspiration."
-        },
-        "night": {
-          "location": "Hostel Study Room",
-          "activity": "Polishing Figma mockups until late."
-        }
-      },
-      "relationships": {
-        "arjun": 15, "karthik": 15, "priya": 25, "surya": 10,
-        "divya": 20, "vikram": 20, "rohan": 15, "muthu": 15, "bala": 15
-      }
-    },
-    {
-      "id": "priya",
-      "name": "Priya",
-      "archetype": "The Marketer",
-      "hometown": "Trichy",
-      "accent_color": "#F77F00",
-      "tagline": "\"Story nalla irundha ellam sell aagum!\" — Talkative, social, sharp.",
-      "personality": "Energetic, persuasive, knows everyone on campus, hates silence.",
-      "backstory": "Daughter of a small textile shop owner in Trichy. Learned customer psychology by watching her parents sell.",
-      "personal_storyline": "Discovering the difference between hype and genuine value.",
-      "skills": {
-        "tech": 30,
-        "design": 55,
-        "marketing": 88,
-        "finance": 45,
-        "leadership": 65,
-        "communication": 92
+        "tech": 40,
+        "design": 60,
+        "marketing": 72,
+        "finance": 30,
+        "leadership": 60,
+        "communication": 80
       },
       "stats": {
         "energy": 95,
-        "stress": 20,
-        "money": 3000,
-        "grades": 76
+        "stress": 15,
+        "money": 2200,
+        "grades": 65
       },
       "daily_schedule": {
         "morning": {
-          "location": "Bus Bay / Main Gate",
-          "activity": "Greeting half the college and checking campus trends."
+          "location": "Campus Tea Stall",
+          "activity": "Pitching wild ideas to anyone waiting for tea."
         },
         "classes": {
-          "location": "Management Block",
-          "activity": "Taking crisp notes and networking during breaks."
+          "location": "Back Bench, Lecture Hall",
+          "activity": "Writing '100 Crore Startup Ideas' instead of listening."
         },
         "evening": {
-          "location": "College Canteen",
-          "activity": "Pitching club events and testing catchphrases."
+          "location": "Innovation Cell",
+          "activity": "Drawing giant mind maps on the whiteboard."
         },
         "night": {
-          "location": "Hostel Corridor",
-          "activity": "Editing reels and planning social campaigns."
+          "location": "Hostel Balcony",
+          "activity": "Watching tech founder interviews at 2x speed."
         }
       },
       "relationships": {
-        "arjun": 20, "karthik": 10, "meera": 25, "surya": 15,
-        "divya": 15, "vikram": 20, "rohan": 20, "muthu": 20, "bala": 25
+        "hari": 20, "ruthra": 10, "pranesh": 10, "krishna": 20, "darshan": 15,
+        "dharani": 25, "shyam": 20, "thiro": 20, "guru": 10, "parani": 20, "sri": 15
       }
     },
     {
-      "id": "surya",
-      "name": "Surya",
+      "id": "pranesh",
+      "name": "Pranesh",
+      "gender": "male",
       "archetype": "The Money Mind",
       "hometown": "Salem",
       "accent_color": "#F4A261",
-      "tagline": "\"Budget-la irukaa? Illana vendam.\" — Careful, practical, spreadsheet king.",
-      "personality": "Cautious, realistic, tracks every rupee, sometimes overly pessimistic.",
+      "tagline": "\"Budget-la irukaa? Illana vendam.\" — Careful, practical, spreadsheet king; calculates samosa cost per bite.",
+      "personality": "Cautious, realistic, tracks every rupee, sometimes overly pessimistic. Habit: calculates the per-gram value of canteen snacks before buying.",
       "backstory": "Manages his family's small hardware store accounts from afar. Knows what it means when cash runs out.",
       "personal_storyline": "Learning when to take calculated risks instead of playing it too safe.",
       "skills": {
@@ -231,113 +188,20 @@
         }
       },
       "relationships": {
-        "arjun": 15, "karthik": 20, "meera": 10, "priya": 15,
-        "divya": 25, "vikram": 10, "rohan": 10, "muthu": 25, "bala": 15
+        "hari": 15, "ruthra": 20, "harris": 10, "krishna": 10, "darshan": 25,
+        "dharani": 15, "shyam": 20, "thiro": 10, "guru": 25, "parani": 15, "sri": 20
       }
     },
     {
-      "id": "divya",
-      "name": "Divya",
-      "archetype": "The Scholar",
-      "hometown": "Thanjavur",
-      "accent_color": "#457B9D",
-      "tagline": "\"Syllabus mudichitu pesalam.\" — Topper who fears failure and risk.",
-      "personality": "Disciplined, methodical, reliable, anxious about slipping from rank 1.",
-      "backstory": "District topper from Thanjavur. Came to college with a strict roadmap: 9.5 CGPA and a safe MNC job.",
-      "personal_storyline": "Realizing that grades alone don't define success or courage.",
-      "skills": {
-        "tech": 70,
-        "design": 40,
-        "marketing": 35,
-        "finance": 75,
-        "leadership": 50,
-        "communication": 65
-      },
-      "stats": {
-        "energy": 80,
-        "stress": 40,
-        "money": 2500,
-        "grades": 96
-      },
-      "daily_schedule": {
-        "morning": {
-          "location": "Central Library Steps",
-          "activity": "Revising formulas before the library doors open."
-        },
-        "classes": {
-          "location": "Front Row, Lecture Hall",
-          "activity": "Taking color-coded notes and asking sharp questions."
-        },
-        "evening": {
-          "location": "Central Library",
-          "activity": "Solving previous-year exam papers."
-        },
-        "night": {
-          "location": "Ladies Hostel",
-          "activity": "Organizing tomorrow's study timetable."
-        }
-      },
-      "relationships": {
-        "arjun": 15, "karthik": 20, "meera": 20, "priya": 15,
-        "surya": 25, "vikram": 10, "rohan": 10, "muthu": 20, "bala": 10
-      }
-    },
-    {
-      "id": "vikram",
-      "name": "Vikram",
-      "archetype": "The Dreamer",
-      "hometown": "Kanyakumari",
-      "accent_color": "#00BBF9",
-      "tagline": "\"Machan, idhu next unicorn da!\" — Big ideas, zero execution.",
-      "personality": "Enthusiastic, visionary, easily distracted by shiny new ideas.",
-      "backstory": "Grew up watching the ocean at Kanyakumari, dreaming of building something world-famous. Starts 10 notebooks, finishes none.",
-      "personal_storyline": "Learning grit, focus, and finishing what he starts.",
-      "skills": {
-        "tech": 40,
-        "design": 60,
-        "marketing": 72,
-        "finance": 30,
-        "leadership": 60,
-        "communication": 80
-      },
-      "stats": {
-        "energy": 95,
-        "stress": 15,
-        "money": 2200,
-        "grades": 65
-      },
-      "daily_schedule": {
-        "morning": {
-          "location": "Campus Tea Stall",
-          "activity": "Pitching wild ideas to anyone waiting for tea."
-        },
-        "classes": {
-          "location": "Back Bench, Lecture Hall",
-          "activity": "Writing '100 Crore Startup Ideas' instead of listening."
-        },
-        "evening": {
-          "location": "Innovation Cell",
-          "activity": "Drawing giant mind maps on the whiteboard."
-        },
-        "night": {
-          "location": "Hostel Balcony",
-          "activity": "Watching tech founder interviews at 2x speed."
-        }
-      },
-      "relationships": {
-        "arjun": 20, "karthik": 10, "meera": 20, "priya": 20,
-        "surya": 10, "divya": 10, "rohan": 20, "muthu": 15, "bala": 25
-      }
-    },
-    {
-      "id": "rohan",
-      "name": "Rohan",
+      "id": "krishna",
+      "name": "Krishna",
+      "gender": "male",
       "archetype": "The Rich Kid",
       "hometown": "Chennai (Boat Club)",
       "accent_color": "#FFD166",
-      "tagline": "\"Money problem illa, purpose dhan venum.\" — Has funds, lacks direction.",
-      "personality": "Generous, laid-back, secretly lonely, tired of being seen as just a wallet.",
-      "backstory": "His father owns three factories. Everyone assumes Rohan has life sorted, but he feels empty without earning his own respect.",
+      "tagline": "\"Money problem illa, purpose dhan venum.\" — Generous, laid-back, lonely; pulls out a credit card for a ₹10 pen.",
+      "personality": "Generous, easygoing, secretly lonely, tired of being treated like a walking wallet. Habit: accidentally reaches for his credit card even at the ₹10 tea stall.",
+      "backstory": "His father owns three factories. Everyone assumes Krishna has life sorted, but he feels empty without earning his own respect.",
       "personal_storyline": "Proving his worth through effort, not just his father's bank account.",
       "skills": {
         "tech": 35,
@@ -372,18 +236,19 @@
         }
       },
       "relationships": {
-        "arjun": 10, "karthik": 10, "meera": 15, "priya": 20,
-        "surya": 10, "divya": 10, "vikram": 20, "muthu": 10, "bala": 20
+        "hari": 10, "ruthra": 10, "harris": 20, "pranesh": 10, "darshan": 10,
+        "dharani": 20, "shyam": 15, "thiro": 15, "guru": 10, "parani": 20, "sri": 15
       }
     },
     {
-      "id": "muthu",
-      "name": "Muthu",
+      "id": "darshan",
+      "name": "Darshan",
+      "gender": "male",
       "archetype": "The Village Hero",
       "hometown": "Villupuram",
       "accent_color": "#52B788",
-      "tagline": "\"Kashtam paravala, try pannuvom.\" — Hardworking, humble, low confidence.",
-      "personality": "Resilient, kind, deeply practical, hesitates to speak in English-heavy rooms.",
+      "tagline": "\"Kashtam paravala, try pannuvom.\" — Hardworking, humble, shy in English; writes vocabulary on his palm.",
+      "personality": "Resilient, kind, deeply practical, hesitates to speak in English-heavy rooms. Habit: writes 5 new English words on his palm every morning.",
       "backstory": "First graduate in his family from a small village near Villupuram. Carries his parents' hopes on his shoulders.",
       "personal_storyline": "Finding his voice and realizing his street-smart grit is a superpower.",
       "skills": {
@@ -419,18 +284,19 @@
         }
       },
       "relationships": {
-        "arjun": 15, "karthik": 20, "meera": 15, "priya": 20,
-        "surya": 25, "divya": 20, "vikram": 15, "rohan": 10, "bala": 25
+        "hari": 15, "ruthra": 20, "harris": 15, "pranesh": 25, "krishna": 10,
+        "dharani": 25, "shyam": 20, "thiro": 15, "guru": 20, "parani": 20, "sri": 20
       }
     },
     {
-      "id": "bala",
-      "name": "Bala",
+      "id": "dharani",
+      "name": "Dharani",
+      "gender": "male",
       "archetype": "The Joker",
       "hometown": "Tirunelveli",
       "accent_color": "#FF6B6B",
-      "tagline": "\"Tension aagadha machi, halwa sapdu!\" — Comic relief with hidden depth.",
-      "personality": "Witty, warm-hearted, defuses every fight with humor, hides his own pain.",
+      "tagline": "\"Tension aagadha machi, halwa sapdu!\" — Witty, warm-hearted, hides sadness; says 'machi' in every sentence.",
+      "personality": "Hilarious, empathetic, defuses every fight with humor, masks his own doubts. Habit: drops 'machi' into every single sentence, even when talking to professors.",
       "backstory": "Always cracking jokes in Tirunelveli slang. Behind the smile, he's dealing with family expectations and self-doubt.",
       "personal_storyline": "Standing up when things get serious and becoming the glue of the team.",
       "skills": {
@@ -466,8 +332,248 @@
         }
       },
       "relationships": {
-        "arjun": 20, "karthik": 15, "meera": 15, "priya": 25,
-        "surya": 15, "divya": 10, "vikram": 25, "rohan": 20, "muthu": 25
+        "hari": 20, "ruthra": 15, "harris": 25, "pranesh": 15, "krishna": 20,
+        "darshan": 25, "shyam": 20, "thiro": 15, "guru": 10, "parani": 25, "sri": 20
+      }
+    },
+    {
+      "id": "shyam",
+      "name": "Shyam",
+      "gender": "male",
+      "archetype": "The Hustler",
+      "hometown": "Erode",
+      "accent_color": "#FF9F1C",
+      "tagline": "\"Oru chinna side-hustle iruku bro!\" — Street-smart, restless, resourceful; turns every hostel issue into a ₹50 gig.",
+      "personality": "Fast-talking, resourceful, impatient with slow plans, fiercely independent. Habit: tries to monetize every hostel inconvenience within 5 minutes.",
+      "backstory": "Started selling second-hand textbooks in Erode at age 15. Believes execution beats theory every day.",
+      "personal_storyline": "Learning patience and long-term trust over quick shortcuts.",
+      "skills": {
+        "tech": 50,
+        "design": 30,
+        "marketing": 78,
+        "finance": 72,
+        "leadership": 58,
+        "communication": 76
+      },
+      "stats": {
+        "energy": 94,
+        "stress": 22,
+        "money": 3200,
+        "grades": 69
+      },
+      "daily_schedule": {
+        "morning": {
+          "location": "Hostel Gate",
+          "activity": "Delivering printouts and lab records to sleepy seniors."
+        },
+        "classes": {
+          "location": "Main Lecture Hall",
+          "activity": "Checking WhatsApp orders under the desk."
+        },
+        "evening": {
+          "location": "College Canteen",
+          "activity": "Negotiating event sponsorships and printing deals."
+        },
+        "night": {
+          "location": "Hostel Room 115",
+          "activity": "Counting day's earnings and planning tomorrow's hustle."
+        }
+      },
+      "relationships": {
+        "hari": 15, "ruthra": 15, "harris": 20, "pranesh": 20, "krishna": 15,
+        "darshan": 20, "dharani": 20, "thiro": 10, "guru": 15, "parani": 25, "sri": 15
+      }
+    },
+    {
+      "id": "thiro",
+      "name": "Thiro",
+      "gender": "female",
+      "archetype": "The Designer",
+      "hometown": "Madurai",
+      "accent_color": "#9B5DE5",
+      "tagline": "\"Aesthetic illana enaku pidikadhu.\" — Creative, moody, perfectionist; judges PowerPoint fonts from across the room.",
+      "personality": "Expressive, sensitive to criticism, fiercely original, easily burned out. Habit: squints at classmates' ugly slide fonts from the back row.",
+      "backstory": "Grew up sketching temple architecture and street posters in Madurai. Joined engineering under family pressure.",
+      "personal_storyline": "Balancing artistic perfection with real-world deadlines.",
+      "skills": {
+        "tech": 35,
+        "design": 90,
+        "marketing": 55,
+        "finance": 25,
+        "leadership": 40,
+        "communication": 50
+      },
+      "stats": {
+        "energy": 75,
+        "stress": 35,
+        "money": 2800,
+        "grades": 72
+      },
+      "daily_schedule": {
+        "morning": {
+          "location": "Ladies Hostel Courtyard",
+          "activity": "Sketching UI concepts in her dot-grid notebook."
+        },
+        "classes": {
+          "location": "Design & Drawing Studio",
+          "activity": "Doodling wireframes in the margins of lecture notes."
+        },
+        "evening": {
+          "location": "Banyan Tree Lawn",
+          "activity": "Observing campus life for visual inspiration."
+        },
+        "night": {
+          "location": "Hostel Study Room",
+          "activity": "Polishing Figma mockups until late."
+        }
+      },
+      "relationships": {
+        "hari": 15, "ruthra": 15, "harris": 20, "pranesh": 10, "krishna": 15,
+        "darshan": 15, "dharani": 15, "shyam": 10, "guru": 20, "parani": 25, "sri": 25
+      }
+    },
+    {
+      "id": "guru",
+      "name": "Guru",
+      "gender": "female",
+      "archetype": "The Scholar",
+      "hometown": "Thanjavur",
+      "accent_color": "#457B9D",
+      "tagline": "\"Syllabus mudichitu pesalam.\" — Topper, disciplined, fears risk; color-codes even her canteen snack list.",
+      "personality": "Disciplined, methodical, reliable, anxious about slipping from rank 1. Habit: carries 4 highlighters and color-codes even her canteen snack list.",
+      "backstory": "District topper from Thanjavur. Came to college with a strict roadmap: 9.5 CGPA and a safe MNC job.",
+      "personal_storyline": "Realizing that grades alone don't define success or courage.",
+      "skills": {
+        "tech": 70,
+        "design": 40,
+        "marketing": 35,
+        "finance": 75,
+        "leadership": 50,
+        "communication": 65
+      },
+      "stats": {
+        "energy": 80,
+        "stress": 40,
+        "money": 2500,
+        "grades": 96
+      },
+      "daily_schedule": {
+        "morning": {
+          "location": "Central Library Steps",
+          "activity": "Revising formulas before the library doors open."
+        },
+        "classes": {
+          "location": "Front Row, Lecture Hall",
+          "activity": "Taking color-coded notes and asking sharp questions."
+        },
+        "evening": {
+          "location": "Central Library",
+          "activity": "Solving previous-year exam papers."
+        },
+        "night": {
+          "location": "Ladies Hostel",
+          "activity": "Organizing tomorrow's study timetable."
+        }
+      },
+      "relationships": {
+        "hari": 15, "ruthra": 20, "harris": 10, "pranesh": 25, "krishna": 10,
+        "darshan": 20, "dharani": 10, "shyam": 15, "thiro": 20, "parani": 15, "sri": 25
+      }
+    },
+    {
+      "id": "parani",
+      "name": "Parani",
+      "gender": "female",
+      "archetype": "The Marketer",
+      "hometown": "Trichy",
+      "accent_color": "#F77F00",
+      "tagline": "\"Story nalla irundha ellam sell aagum!\" — Talkative, social, sharp; turns hostel gossip into a 3-point pitch.",
+      "personality": "Energetic, persuasive, knows everyone on campus, hates awkward silence. Habit: pitches even lunch plans with hand gestures and a '3-point value prop'.",
+      "backstory": "Daughter of a small textile shop owner in Trichy. Learned customer psychology by watching her parents sell.",
+      "personal_storyline": "Discovering the difference between hype and genuine value.",
+      "skills": {
+        "tech": 30,
+        "design": 55,
+        "marketing": 88,
+        "finance": 45,
+        "leadership": 65,
+        "communication": 92
+      },
+      "stats": {
+        "energy": 95,
+        "stress": 20,
+        "money": 3000,
+        "grades": 76
+      },
+      "daily_schedule": {
+        "morning": {
+          "location": "Bus Bay / Main Gate",
+          "activity": "Greeting half the college and checking campus trends."
+        },
+        "classes": {
+          "location": "Management Block",
+          "activity": "Taking crisp notes and networking during breaks."
+        },
+        "evening": {
+          "location": "College Canteen",
+          "activity": "Pitching club events and testing catchphrases."
+        },
+        "night": {
+          "location": "Hostel Corridor",
+          "activity": "Editing reels and planning social campaigns."
+        }
+      },
+      "relationships": {
+        "hari": 20, "ruthra": 10, "harris": 20, "pranesh": 15, "krishna": 20,
+        "darshan": 20, "dharani": 25, "shyam": 25, "thiro": 25, "guru": 15, "sri": 20
+      }
+    },
+    {
+      "id": "sri",
+      "name": "Sri",
+      "gender": "female",
+      "archetype": "The Strategist",
+      "hometown": "Nagercoil",
+      "accent_color": "#06D6A0",
+      "tagline": "\"Calm-aa irunga, next move yosippom.\" — Observant, empathetic, composed; predicts arguments while sipping filter coffee.",
+      "personality": "Calm under pressure, great listener, spots hidden conflicts early, sometimes hides her own burnout. Habit: sips filter coffee silently while predicting who will argue next.",
+      "backstory": "Daughter of a school principal in Nagercoil. Always the peacemaker in family and school debates, but rarely puts herself first.",
+      "personal_storyline": "Learning to speak up for her own vision instead of only fixing others' problems.",
+      "skills": {
+        "tech": 55,
+        "design": 50,
+        "marketing": 60,
+        "finance": 65,
+        "leadership": 78,
+        "communication": 84
+      },
+      "stats": {
+        "energy": 85,
+        "stress": 22,
+        "money": 3100,
+        "grades": 85
+      },
+      "daily_schedule": {
+        "morning": {
+          "location": "Campus Banyan Bench",
+          "activity": "Journal planning with a quiet cup of filter coffee."
+        },
+        "classes": {
+          "location": "Main Lecture Hall",
+          "activity": "Observing group dynamics and taking structured notes."
+        },
+        "evening": {
+          "location": "Student Activity Center",
+          "activity": "Mediating club schedules and mentoring juniors."
+        },
+        "night": {
+          "location": "Ladies Hostel Balcony",
+          "activity": "Unwinding with music and checking on friends."
+        }
+      },
+      "relationships": {
+        "hari": 20, "ruthra": 20, "harris": 15, "pranesh": 20, "krishna": 15,
+        "darshan": 20, "dharani": 20, "shyam": 15, "thiro": 25, "guru": 25, "parani": 20
       }
     }
   ]

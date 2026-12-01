@@ -1,0 +1,76 @@
+{
+  "id": "act1_sri",
+  "title": "Act 1 • Sri — Campus Banyan Bench",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Filter coffee sip pannite campus-a observe panren... already rendu seniors-ku naduvula argument start aaga pogudhu nu theriyudhu.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Nagercoil-la irundhu vanthadhu la irundhu ellarum enna 'peacemaker' nu dhan koopiduraanga.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Mathavanga problems-a solve pannite en own dreams-a pinnadi thallidureno nu oru chinna kavalai.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Enakku oru dream iruku: oru strong team-a guide panni, en own strategy-la periya impact create pannanum.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Orientation committee-la rendu groups clash aaguraanga. Enna panradhu?",
+      "choices": [
+        {
+          "text": "Step in calmly and propose a fair compromise both sides accept.",
+          "next": "n5_mediate",
+          "effects": {
+            "stats": {"stress": -5},
+            "skills": {"leadership": 2, "communication": 3},
+            "relationships": [{"target": "guru", "delta": 6, "mutual": true}],
+            "flags": {"sri_peacemaker": true}
+          }
+        },
+        {
+          "text": "Voice my own bold plan clearly instead of just smoothing things over.",
+          "next": "n5_bold",
+          "effects": {
+            "stats": {"energy": -6, "stress": 4},
+            "skills": {"leadership": 3, "finance": 1},
+            "relationships": [{"target": "hari", "delta": 5, "mutual": true}],
+            "flags": {"sri_spoke_up": true}
+          }
+        }
+      ]
+    },
+    "n5_mediate": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Calm-aa pesuna ellame solve aagum. Aana next time en ideas-um munnadi vaikkanum.",
+      "next": "n6"
+    },
+    "n5_bold": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "First time en own plan-a pitch pannen—ellarum gavanichaanga!",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Evening college fest hackathon mixer canteen-la iruku. Anga nalla minds ellam meet aagum—poi paapom.",
+      "next": ""
+    }
+  }
+}

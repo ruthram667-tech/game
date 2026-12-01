@@ -1,5 +1,5 @@
 extends Control
-## Displays the active character's trust (0-100) and relationship tier with the other 9 students.
+## Displays the active character's trust (0-100) and relationship tier with the other 11 students.
 
 signal closed
 

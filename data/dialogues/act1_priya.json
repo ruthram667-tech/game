@@ -1,0 +1,76 @@
+{
+  "id": "act1_priya",
+  "title": "Act 1 • Priya — Main Gate Bus Bay",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Morning! Trichy-la irundhu vanthu two days aachu, already 20 peru kitta pesiten!",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Appaoda textile shop-la customer kitta pesi pesi dhan indha confidence vanthuchu. Story nalla irundha ellam sell aagum!",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Aana silaper enna 'too talkative' nu judge panranga. Silasamayam naan romba superficial-aa theriyureno nu thonum.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Enakku oru real brand build pannanum—verum hype illa, people truly love panra oru product!",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Campus-la oru shy senior-um junior-um notice board paathutu irukanga. Enna panradhu?",
+      "choices": [
+        {
+          "text": "Walk up with a warm smile and start a genuine conversation.",
+          "next": "n5_chat",
+          "effects": {
+            "stats": {"energy": -5, "stress": -6},
+            "skills": {"communication": 3, "marketing": 2},
+            "relationships": [{"target": "meera", "delta": 6, "mutual": true}],
+            "flags": {"priya_warm_network": true}
+          }
+        },
+        {
+          "text": "Pitch my Instagram fest reel idea loudly to draw a crowd.",
+          "next": "n5_hype",
+          "effects": {
+            "stats": {"energy": -10},
+            "skills": {"marketing": 3},
+            "relationships": [{"target": "vikram", "delta": 5, "mutual": true}],
+            "flags": {"priya_hype_pitch": true}
+          }
+        }
+      ]
+    },
+    "n5_chat": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Super! Unmaiya pesa aarambicha ellarum open up aaguranga.",
+      "next": "n6"
+    },
+    "n5_hype": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Crowd gather aayiduchu! Buzz create panradhula enna beat panna mudiyadhu.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "priya",
+      "speaker": "Priya",
+      "text": "Next week college fest + hackathon mixer canteen-la nadaka pogudhu! Anga ellarayum connect panna poren!",
+      "next": ""
+    }
+  }
+}

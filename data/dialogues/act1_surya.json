@@ -1,0 +1,75 @@
+{
+  "id": "act1_surya",
+  "title": "Act 1 • Surya — Hostel Mess",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Idli ₹25, coffee ₹15, notebook ₹60... Month budget-la ₹400 extra pogudhu. Cut pannanum.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Salem-la appaoda hardware shop-la oru rupee miss aanalum night full-aa calculate pannuvom.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Ellarum enna 'kanjoos' nu kindal panranga. Aana cash illana dream ellam paper-oda ninnudum.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Enakku oru sustainable business build pannanum—loss illama, real profit-oda.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Hostel mess-la oru classmate ₹500 borrow kekuran fest registration-ku.",
+      "choices": [
+        {
+          "text": "Help him calculate a cheaper plan instead of lending blindly.",
+          "next": "n5_smart",
+          "effects": {
+            "stats": {"stress": -4},
+            "skills": {"finance": 3, "communication": 1},
+            "relationships": [{"target": "muthu", "delta": 6, "mutual": true}],
+            "flags": {"surya_smart_advisor": true}
+          }
+        },
+        {
+          "text": "Keep my money strictly locked—protect my own semester buffer.",
+          "next": "n5_strict",
+          "effects": {
+            "stats": {"money": 100, "stress": 4},
+            "skills": {"finance": 2},
+            "flags": {"surya_strict_saver": true}
+          }
+        }
+      ]
+    },
+    "n5_smart": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Avanum save pannan, en cash-um safe. Win-win!",
+      "next": "n6"
+    },
+    "n5_strict": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "First rule of finance: survive first, then invest.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "surya",
+      "speaker": "Surya",
+      "text": "Hackathon registration desk canteen pakkam open aagudhu. Free entry-aa illa fee irukaa nu check pannitu varen.",
+      "next": ""
+    }
+  }
+}

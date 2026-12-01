@@ -1,0 +1,75 @@
+{
+  "id": "act1_karthik",
+  "title": "Act 1 • Karthik — Hostel Room 204",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "42 warnings, 0 errors. At least code doesn't judge you for being quiet.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Coimbatore-la irundhu Chennai vanthadhu periya jump. Inga ellarum romba fast-aa pesuranga.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Enakku crowds pidikadhu. Group projects-naaley bayam—ellum en thalaila dhan code-a poduvanga.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Aana en laptop-la irukira indha small prototype... idhu real-aa thousands of students-ku help pannum.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Orientation-ku polama, illa room-laye code pannalama?",
+      "choices": [
+        {
+          "text": "Put on headphones and polish the prototype first.",
+          "next": "n5_code",
+          "effects": {
+            "stats": {"energy": -10, "stress": 5},
+            "skills": {"tech": 3},
+            "flags": {"karthik_solo_build": true}
+          }
+        },
+        {
+          "text": "Step out to the Innovation Cell and talk to one person.",
+          "next": "n5_stepout",
+          "effects": {
+            "stats": {"stress": 5},
+            "skills": {"communication": 3},
+            "relationships": [{"target": "muthu", "delta": 6, "mutual": true}],
+            "flags": {"karthik_opened_up": true}
+          }
+        }
+      ]
+    },
+    "n5_code": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Code clean-aa irundha podhum. People eventually notice good work.",
+      "next": "n6"
+    },
+    "n5_stepout": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Konjam awkward-aa irundhuchu, aana oru 'hi' solradhu avlo kashtam illa pola.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "karthik",
+      "speaker": "Karthik",
+      "text": "Phone-la college fest hackathon mail vanthuruku. Maybe... anga enna maari oru team kedaikuma?",
+      "next": ""
+    }
+  }
+}

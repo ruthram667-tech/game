@@ -10,6 +10,10 @@ signal day_changed(new_day: int, current_act: int)
 signal character_selected(character_id: String)
 # Emitted whenever the active character's stats or skills change.
 signal stats_updated(character_id: String)
+# Emitted when the story Act changes (e.g., Act 1 -> Act 2).
+signal act_changed(new_act: int, act_title: String)
+# Emitted when an Act 1 character intro is completed.
+signal act1_progress_updated(completed_count: int, total_count: int)
 
 enum TimeSlot {
 	MORNING = 0,
@@ -57,6 +61,10 @@ var current_time_slot: int = TimeSlot.MORNING
 var selected_character_id: String = ""
 ## Tracks how many days each character has been played.
 var days_played_count: Dictionary = {}
+## Story flags set by dialogue choices and events.
+var story_flags: Dictionary = {}
+## Tracks which characters have completed their Act 1 intro (char_id -> true).
+var act1_completed_intros: Dictionary = {}
 
 
 func _ready() -> void:
@@ -169,10 +177,45 @@ func end_day() -> void:
 	current_day += 1
 	current_time_slot = TimeSlot.MORNING
 	selected_character_id = ""
-	_update_act_from_day()
 
 	emit_signal("day_changed", current_day, current_act)
 	emit_signal("time_changed", current_time_slot, get_time_slot_name())
+
+
+## Story flag helpers
+func set_flag(flag_name: String, value: Variant = true) -> void:
+	story_flags[flag_name] = value
+
+
+func has_flag(flag_name: String) -> bool:
+	return bool(story_flags.get(flag_name, false))
+
+
+## Act 1 intro progress helpers
+func has_completed_act1_intro(char_id: String) -> bool:
+	return bool(act1_completed_intros.get(char_id, false))
+
+
+func get_act1_progress() -> Dictionary:
+	var total := character_order.size()
+	var done := 0
+	for cid in character_order:
+		if has_completed_act1_intro(cid):
+			done += 1
+	return {"done": done, "total": total}
+
+
+func mark_act1_intro_completed(char_id: String) -> void:
+	if act1_completed_intros.get(char_id, false):
+		return
+	act1_completed_intros[char_id] = true
+	var prog := get_act1_progress()
+	emit_signal("act1_progress_updated", prog["done"], prog["total"])
+
+	# Once all 10 characters are introduced, unlock Act 2: The Meeting.
+	if current_act == 1 and prog["done"] >= prog["total"] and prog["total"] > 0:
+		current_act = 2
+		emit_signal("act_changed", current_act, get_act_title())
 
 
 ## Applies stat deltas (energy, stress, money, grades) to a character safely.
@@ -202,17 +245,3 @@ func modify_skill(char_id: String, skill_name: String, delta: int) -> void:
 		return
 	skills[skill_name] = clampi(int(skills[skill_name]) + delta, 0, 100)
 	emit_signal("stats_updated", char_id)
-
-
-## Updates Act progression based on day milestones (can also be triggered by story events later).
-func _update_act_from_day() -> void:
-	if current_day <= 10:
-		current_act = 1
-	elif current_day <= 20:
-		current_act = 2
-	elif current_day <= 35:
-		current_act = 3
-	elif current_day <= 50:
-		current_act = 4
-	else:
-		current_act = 5

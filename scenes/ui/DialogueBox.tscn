@@ -1,0 +1,124 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="1_dlgbox"]
+
+[node name="DialogueBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dlgbox")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.08, 0.78)
+
+[node name="BottomMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -330.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 28
+
+[node name="DialoguePanel" type="PanelContainer" parent="BottomMargin"]
+layout_mode = 2
+
+[node name="InnerMargin" type="MarginContainer" parent="BottomMargin/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="RootHBox" type="HBoxContainer" parent="BottomMargin/DialoguePanel/InnerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PortraitFrame" type="ColorRect" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 140)
+layout_mode = 2
+size_flags_vertical = 0
+color = Color(0.96, 0.65, 0.14, 1)
+
+[node name="PortraitInitial" type="Label" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/PortraitFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 52
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextVBox" type="VBoxContainer" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TopMetaHBox" type="HBoxContainer" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox"]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox/TopMetaHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 20
+text = "Arjun"
+
+[node name="SceneTitleLabel" type="Label" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox/TopMetaHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "Act 1 • Hostel Block A"
+horizontal_alignment = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 95)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "Dialogue line..."
+
+[node name="ChoicesVBox" type="VBoxContainer" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FooterHBox" type="HBoxContainer" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox"]
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox/FooterHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 0.7, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "Click Next or press Space/Enter to continue"
+
+[node name="NextButton" type="Button" parent="BottomMargin/DialoguePanel/InnerMargin/RootHBox/TextVBox/FooterHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+text = "Next ▶"

@@ -1,0 +1,82 @@
+{
+  "id": "act1_arjun",
+  "title": "Act 1 • Arjun — Hostel Block A",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "6:30 AM. Hostel fan satham kooda en thoughts-a stop panna mudiyala.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "School-la ellarum 'Leader Arjun' nu kooptanga. Aana inga college-la yaarukkum enna theriyadhu.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "",
+      "speaker": "Roommate",
+      "text": "Dei Arjun, morning-ey enna serious look? Freshers' week kooda start aagala da.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "Summa illa machan... Enakku oru periya dream iruku. Graduating before-ey oru real startup build pannanum.",
+      "next": "n5"
+    },
+    "n5": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "Aana en ego-um, 'naan dhan boss' nu nenaikira habit-um enna thirumba thirumba test pannudhu.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "First day-la naan epdi start pannanum?",
+      "choices": [
+        {
+          "text": "Listen more today — ask others what they want to build.",
+          "next": "n6_humble",
+          "effects": {
+            "stats": {"stress": -5},
+            "skills": {"leadership": 2, "communication": 3},
+            "relationships": [{"target": "bala", "delta": 5, "mutual": true}],
+            "flags": {"arjun_humble_start": true}
+          }
+        },
+        {
+          "text": "Take charge immediately — post a recruitment notice for a team.",
+          "next": "n6_bold",
+          "effects": {
+            "stats": {"energy": -5, "stress": 5},
+            "skills": {"leadership": 3},
+            "relationships": [{"target": "karthik", "delta": -3, "mutual": false}],
+            "flags": {"arjun_bold_start": true}
+          }
+        }
+      ]
+    },
+    "n6_humble": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "Right-u. Great teams start with respect, not orders. Konjam calm-aa listen pannuvom.",
+      "next": "end"
+    },
+    "n6_bold": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "Naan wait panna maaten! Notice board-la poster poduren—let's see who has the guts to join.",
+      "next": "end"
+    },
+    "end": {
+      "speaker_id": "arjun",
+      "speaker": "Arjun",
+      "text": "Notice board-la 'Campus Hackathon & Tech Fest' poster iruku... Canteen pakkam ellarum varuvanga pola. Anga en team-a kandupidikanum!",
+      "next": ""
+    }
+  }
+}

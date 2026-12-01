@@ -3,6 +3,7 @@ extends Control
 ## Manages Morning -> College Classes -> Evening -> Night progression for the chosen character.
 
 const CHARACTER_SELECT_SCENE := "res://scenes/ui/CharacterSelect.tscn"
+const MEETING_SCENE := "res://scenes/story/MeetingScene.tscn"
 const DIALOGUE_BOX_SCENE := preload("res://scenes/ui/DialogueBox.tscn")
 const RELATIONSHIPS_VIEW_SCENE := preload("res://scenes/ui/RelationshipsView.tscn")
 
@@ -43,7 +44,13 @@ func _ready() -> void:
 	]
 
 	_refresh_ui()
-	_check_and_play_act1_intro(active.get("id", ""))
+	var cid: String = active.get("id", "")
+	if GameState.current_act == 1:
+		_check_and_play_act1_intro(cid)
+	elif GameState.current_act == 2 and not GameState.act2_phase_played_today:
+		call_deferred("_open_meeting_scene")
+	elif GameState.current_act >= 3 and not GameState.business_idea.is_empty():
+		log_output.append_text("\n• [color=#f5a623][Startup][/color] Active Idea: %s" % GameState.get_business_idea_title())
 
 
 func _refresh_ui() -> void:
@@ -56,6 +63,8 @@ func _refresh_ui() -> void:
 	var act_text := GameState.get_act_title()
 	if GameState.current_act == 1:
 		act_text += " (%d/%d Intros)" % [prog["done"], prog["total"]]
+	elif GameState.current_act == 2:
+		act_text += " • %s (%d/3)" % [GameState.get_act2_phase_name(), mini(GameState.act2_phase + 1, 3)]
 
 	day_time_label.text = "Day %d  •  %s  •  %s" % [
 		GameState.current_day,
@@ -248,6 +257,10 @@ func _on_back_pressed() -> void:
 func _on_relationships_pressed() -> void:
 	var rel_view := RELATIONSHIPS_VIEW_SCENE.instantiate()
 	add_child(rel_view)
+
+
+func _open_meeting_scene() -> void:
+	get_tree().change_scene_to_file(MEETING_SCENE)
 
 
 func _check_and_play_act1_intro(cid: String) -> void:

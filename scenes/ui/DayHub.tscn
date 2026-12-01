@@ -163,6 +163,12 @@ custom_minimum_size = Vector2(210, 44)
 layout_mode = 2
 text = "← Character Select"
 
+[node name="RelationshipsButton" type="Button" parent="MainMargin/RootVBox/BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 44)
+layout_mode = 2
+text = "🤝 Relationships"
+
 [node name="Spacer" type="Control" parent="MainMargin/RootVBox/BottomBar"]
 layout_mode = 2
 size_flags_horizontal = 3

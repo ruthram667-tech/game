@@ -1,0 +1,76 @@
+{
+  "id": "act1_bala",
+  "title": "Act 1 • Bala — Hostel Mess",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Dei machi, tension aagadha! Tirunelveli halwa illanalum mess upma iruku, adjust panniko!",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Ellarum enna paatha '24/7 comedy piece' nu nenaikiraanga. Sirika vaikiradhu enakkum pidikum dhan...",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Aana night lights off aanadhuku apram dhan yosippen—'Jokes thavira ennaala oru serious team-la value add panna mudiyuma?'",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Enakku oru dream iruku: ellarayum serthu vachu, tough times-layum team-a udaiyama kaapathanum.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Hostel table-la oru fresher romba nervous-aa ukkanthurukaan. Enna panradhu?",
+      "choices": [
+        {
+          "text": "Crack a gentle joke and share my breakfast to make him feel at home.",
+          "next": "n5_warm",
+          "effects": {
+            "stats": {"stress": -8},
+            "skills": {"communication": 2, "leadership": 2},
+            "relationships": [{"target": "muthu", "delta": 8, "mutual": true}],
+            "flags": {"bala_heart_of_gold": true}
+          }
+        },
+        {
+          "text": "Roast the college mess menu loudly to entertain the whole hall.",
+          "next": "n5_roast",
+          "effects": {
+            "stats": {"energy": -5, "stress": -6},
+            "skills": {"marketing": 2},
+            "relationships": [{"target": "priya", "delta": 5, "mutual": true}],
+            "flags": {"bala_crowd_pleaser": true}
+          }
+        }
+      ]
+    },
+    "n5_warm": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Avan sirichaan paarunga... adhu dhan real win-u!",
+      "next": "n6"
+    },
+    "n5_roast": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Hall full-aa clap! Comedy dhan en superpower machi.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "bala",
+      "speaker": "Bala",
+      "text": "Sari, college fest hackathon mixer canteen-la nadakudhu! Anga poi ellarayum oru vazhiya serthu viduvom!",
+      "next": ""
+    }
+  }
+}

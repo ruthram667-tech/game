@@ -3,6 +3,8 @@ extends Control
 ## Manages Morning -> College Classes -> Evening -> Night progression for the chosen character.
 
 const CHARACTER_SELECT_SCENE := "res://scenes/ui/CharacterSelect.tscn"
+const DIALOGUE_BOX_SCENE := preload("res://scenes/ui/DialogueBox.tscn")
+const RELATIONSHIPS_VIEW_SCENE := preload("res://scenes/ui/RelationshipsView.tscn")
 
 @onready var character_badge: Label = %CharacterBadge
 @onready var day_time_label: Label = %DayTimeLabel
@@ -15,15 +17,18 @@ const CHARACTER_SELECT_SCENE := "res://scenes/ui/CharacterSelect.tscn"
 @onready var actions_vbox: VBoxContainer = %ActionsVBox
 @onready var log_output: RichTextLabel = %LogOutput
 @onready var back_button: Button = %BackButton
+@onready var relationships_button: Button = %RelationshipsButton
 @onready var next_slot_button: Button = %NextSlotButton
 
 
 func _ready() -> void:
 	back_button.pressed.connect(_on_back_pressed)
+	relationships_button.pressed.connect(_on_relationships_pressed)
 	next_slot_button.pressed.connect(_on_next_slot_pressed)
 
 	GameState.time_changed.connect(_on_time_changed)
 	GameState.stats_updated.connect(_on_stats_updated)
+	GameState.act_changed.connect(_on_act_changed)
 
 	var active := GameState.get_active_character()
 	if active.is_empty():
@@ -38,6 +43,7 @@ func _ready() -> void:
 	]
 
 	_refresh_ui()
+	_check_and_play_act1_intro(active.get("id", ""))
 
 
 func _refresh_ui() -> void:
@@ -46,10 +52,15 @@ func _refresh_ui() -> void:
 		return
 
 	character_badge.text = "%s — %s" % [c.get("name", ""), c.get("archetype", "")]
+	var prog := GameState.get_act1_progress()
+	var act_text := GameState.get_act_title()
+	if GameState.current_act == 1:
+		act_text += " (%d/%d Intros)" % [prog["done"], prog["total"]]
+
 	day_time_label.text = "Day %d  •  %s  •  %s" % [
 		GameState.current_day,
 		GameState.get_time_slot_name(),
-		GameState.get_act_title()
+		act_text
 	]
 
 	_refresh_stats(c)
@@ -232,6 +243,34 @@ func _on_next_slot_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file(CHARACTER_SELECT_SCENE)
+
+
+func _on_relationships_pressed() -> void:
+	var rel_view := RELATIONSHIPS_VIEW_SCENE.instantiate()
+	add_child(rel_view)
+
+
+func _check_and_play_act1_intro(cid: String) -> void:
+	if cid.is_empty():
+		return
+	if GameState.current_act == 1 and not GameState.has_completed_act1_intro(cid):
+		var dlg_box := DIALOGUE_BOX_SCENE.instantiate()
+		add_child(dlg_box)
+		dlg_box.dialogue_finished.connect(_on_act1_intro_finished.bind(cid))
+		dlg_box.start_dialogue("act1_%s" % cid, cid)
+
+
+func _on_act1_intro_finished(_dialogue_id: String, effect_logs: Array[String], cid: String) -> void:
+	GameState.mark_act1_intro_completed(cid)
+	if not effect_logs.is_empty():
+		log_output.append_text("\n• [color=#6ee7b7][Intro Choices][/color] %s" % ", ".join(effect_logs))
+	_refresh_ui()
+
+
+func _on_act_changed(new_act: int, act_title: String) -> void:
+	log_output.append_text("\n\n[b][color=#f5a623]★ %s Unlocked![/color][/b] All 10 students are ready to meet!" % act_title)
+	if new_act == 2:
+		_refresh_ui()
 
 
 func _on_time_changed(_new_slot: int, _slot_name: String) -> void:

@@ -1,0 +1,76 @@
+{
+  "id": "act1_rohan",
+  "title": "Act 1 • Rohan — Campus Parking Lot",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Superbike park panniten, iced coffee kayila... paakuravangaluku life sorted maari theriyum.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Appaoda 3 factories iruku. Aana en life-la naan enna own-aa saadhichen nu ketta... zero.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Friends kooda enna 'ATM' maari dhan paakuranga. Money problem illa, aana purpose dhan illa.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Oru project-la naanum sweat pottu, en own effort-la respect vaanganum. Adhu dhan en aasai.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Fest sponsors & student teams canteen-la gather aaguranga. Epdi approach panradhu?",
+      "choices": [
+        {
+          "text": "Leave the fancy bike keys in my pocket and offer to help with real legwork.",
+          "next": "n5_humble",
+          "effects": {
+            "stats": {"energy": -8, "stress": -5},
+            "skills": {"communication": 2, "leadership": 2},
+            "relationships": [{"target": "priya", "delta": 5, "mutual": true}],
+            "flags": {"rohan_earned_respect": true}
+          }
+        },
+        {
+          "text": "Offer to sponsor snacks for a small student team to break the ice.",
+          "next": "n5_treat",
+          "effects": {
+            "stats": {"money": -500, "stress": -6},
+            "skills": {"marketing": 2},
+            "relationships": [{"target": "vikram", "delta": 6, "mutual": true}],
+            "flags": {"rohan_used_wallet": true}
+          }
+        }
+      ]
+    },
+    "n5_humble": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "First time yaarum en watch-a paakala, en ideas-a ketanga. Nalla feel-aa iruku.",
+      "next": "n6"
+    },
+    "n5_treat": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "Samosa vaangi kudutha ellarum happy... aana next time en skills-aala win pannanum.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "rohan",
+      "speaker": "Rohan",
+      "text": "College fest & hackathon-ku canteen-la oru meet iruku. Maybe anga enakkum oru real purpose kedaikum.",
+      "next": ""
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "act1_muthu",
+  "title": "Act 1 • Muthu — Hostel Block C",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "5:30 AM. Villupuram bus stand-la irundhu hostel vantha nethu night dhan, aana thoongave mudiyala.",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "Enga kudumbathula first graduate naan dhan. Ammaoda gold chain-a vachu dhan first semester fees kattinom.",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "Inga ellarum fluent English-la fast-aa pesuranga. Enakku ideas iruku, aana vaai thorakka konjam thayakkama iruku.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "Aana kashtam paravala—en hard work-um nalla manasum enna kandippa munnadi kondu pogum.",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "First morning-la naan enna pannalam?",
+      "choices": [
+        {
+          "text": "Practice speaking aloud in English & Tamil in front of the mirror.",
+          "next": "n5_practice",
+          "effects": {
+            "stats": {"energy": -8, "stress": -5},
+            "skills": {"communication": 3},
+            "flags": {"muthu_confidence_up": true}
+          }
+        },
+        {
+          "text": "Take a morning library shift to earn ₹300 extra for hostel expenses.",
+          "next": "n5_work",
+          "effects": {
+            "stats": {"energy": -15, "stress": 6, "money": 300},
+            "skills": {"finance": 2},
+            "relationships": [{"target": "surya", "delta": 5, "mutual": true}],
+            "flags": {"muthu_hustled_early": true}
+          }
+        }
+      ]
+    },
+    "n5_practice": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "Konjam thadumaarinalum paravala, naan pesuren. Adhuve periya vishayam!",
+      "next": "n6"
+    },
+    "n5_work": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "₹300 kaiyila iruku. Amma kitta phone panni 'naan pathukuren ma' nu solla mudiyum.",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "muthu",
+      "speaker": "Muthu",
+      "text": "Evening canteen pakkam college fest hackathon meet iruku nu sonnanga. Poi paapom, enna madhiri pasanga anga irukangala nu.",
+      "next": ""
+    }
+  }
+}

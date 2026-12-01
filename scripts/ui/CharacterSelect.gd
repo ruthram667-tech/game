@@ -32,7 +32,16 @@ func _ready() -> void:
 
 
 func _refresh_banner() -> void:
-	day_act_label.text = "Day %d  |  %s" % [GameState.current_day, GameState.get_act_title()]
+	var prog := GameState.get_act1_progress()
+	if GameState.current_act == 1:
+		day_act_label.text = "Day %d  |  %s  (%d/%d Intros)" % [
+			GameState.current_day,
+			GameState.get_act_title(),
+			prog["done"],
+			prog["total"]
+		]
+	else:
+		day_act_label.text = "Day %d  |  %s" % [GameState.current_day, GameState.get_act_title()]
 
 
 func _populate_character_cards() -> void:
@@ -56,10 +65,12 @@ func _create_character_card(cid: String, c: Dictionary) -> Button:
 	var stats: Dictionary = c.get("stats", {})
 	var days_played: int = int(GameState.days_played_count.get(cid, 0))
 	var played_tag := "  •  Played: %dd" % days_played if days_played > 0 else ""
+	var intro_tag := "  ✓" if GameState.has_completed_act1_intro(cid) else ""
 
-	btn.text = "%s — %s\n%s%s\n⚡%d   😰%d   ₹%d   📚%d%%" % [
+	btn.text = "%s — %s%s\n%s%s\n⚡%d   😰%d   ₹%d   📚%d%%" % [
 		c.get("name", cid),
 		c.get("archetype", ""),
+		intro_tag,
 		c.get("hometown", ""),
 		played_tag,
 		int(stats.get("energy", 0)),

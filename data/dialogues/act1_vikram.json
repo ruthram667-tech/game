@@ -1,0 +1,75 @@
+{
+  "id": "act1_vikram",
+  "title": "Act 1 • Vikram — Campus Tea Stall",
+  "start_node": "start",
+  "nodes": {
+    "start": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Anna, oru ginger tea! Machan, inniku en mind-la 3 billion-dollar idea vanthuruku!",
+      "next": "n2"
+    },
+    "n2": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Kanyakumari-la sea paathutu dream panna maari, intha college-la irundhu next unicorn start pannanum!",
+      "next": "n3"
+    },
+    "n3": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Honest-aa sonna... en bag-la 7 half-written notebooks iruku. Start pannuven, aana finish panna maaten.",
+      "next": "n4"
+    },
+    "n4": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Ellarum 'Vikram summave pesuvan' nu sirikiranga. Enakku oru team venum—who can turn ideas into reality!",
+      "next": "choice_1"
+    },
+    "choice_1": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Inniku enna pannalam?",
+      "choices": [
+        {
+          "text": "Pick ONE idea from my notebook and write a 1-page action plan.",
+          "next": "n5_focus",
+          "effects": {
+            "stats": {"energy": -8, "stress": 4},
+            "skills": {"leadership": 2, "marketing": 2},
+            "flags": {"vikram_focused_once": true}
+          }
+        },
+        {
+          "text": "Pitch 5 wild ideas to everyone at the tea stall to test reactions.",
+          "next": "n5_pitch",
+          "effects": {
+            "stats": {"stress": -5},
+            "skills": {"communication": 3},
+            "relationships": [{"target": "bala", "delta": 6, "mutual": true}],
+            "flags": {"vikram_hype_mode": true}
+          }
+        }
+      ]
+    },
+    "n5_focus": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "First time oru page full-aa oru idea mattum ezhudhiruken. Idhu work aagum da!",
+      "next": "n6"
+    },
+    "n5_pitch": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "Tea stall-la half crowd sirichanga, aana rendu peru 'Wait, idhu nalla irukey!' nu sonnanga!",
+      "next": "n6"
+    },
+    "n6": {
+      "speaker_id": "vikram",
+      "speaker": "Vikram",
+      "text": "College fest hackathon announcement vanthuruchu! Canteen-la ellarum meet panranga—anga poi en dream team-a serkanum!",
+      "next": ""
+    }
+  }
+}

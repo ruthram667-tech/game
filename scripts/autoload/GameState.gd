@@ -14,6 +14,10 @@ signal stats_updated(character_id: String)
 signal act_changed(new_act: int, act_title: String)
 # Emitted when an Act 1 character intro is completed.
 signal act1_progress_updated(completed_count: int, total_count: int)
+# Emitted when a character discovers another character's skill.
+signal skill_discovered(observer_id: String, target_id: String, skill_name: String)
+# Emitted when the team selects their business idea at the end of Act 2.
+signal business_idea_selected(idea_id: String)
 
 enum TimeSlot {
 	MORNING = 0,
@@ -44,6 +48,18 @@ const ACT_TITLES: Dictionary = {
 	5: "Act 5: Reunion + Success"
 }
 
+const ACT2_PHASE_NAMES: Array[String] = [
+	"Day A: Arrival",
+	"Day B: First Conversations",
+	"Day C: Team Forming"
+]
+
+const BUSINESS_IDEAS: Dictionary = {
+	"food_delivery": "Campus Food & Chai Delivery App",
+	"campus_marketplace": "Campus Second-Hand & Notes Marketplace",
+	"event_management": "College Event & Fest Management Startup"
+}
+
 const CHARACTER_DATA_PATH := "res://data/characters.json"
 
 ## Ordered list of character IDs as defined in characters.json.
@@ -65,6 +81,14 @@ var days_played_count: Dictionary = {}
 var story_flags: Dictionary = {}
 ## Tracks which characters have completed their Act 1 intro (char_id -> true).
 var act1_completed_intros: Dictionary = {}
+## Act 2 progress: 0 = Day A (Arrival), 1 = Day B (Conversations), 2 = Day C (Team Forming).
+var act2_phase: int = 0
+## Prevents re-triggering the same Act 2 meeting phase twice on the same day.
+var act2_phase_played_today: bool = false
+## Discovered skills per character: { "ruthra": ["tech"], ... }
+var discovered_skills: Dictionary = {}
+## Chosen startup idea at the end of Act 2 ("food_delivery", "campus_marketplace", "event_management").
+var business_idea: String = ""
 
 
 func _ready() -> void:
@@ -177,6 +201,7 @@ func end_day() -> void:
 	current_day += 1
 	current_time_slot = TimeSlot.MORNING
 	selected_character_id = ""
+	act2_phase_played_today = false
 
 	emit_signal("day_changed", current_day, current_act)
 	emit_signal("time_changed", current_time_slot, get_time_slot_name())
@@ -215,7 +240,49 @@ func mark_act1_intro_completed(char_id: String) -> void:
 	# Once all characters are introduced, unlock Act 2: The Meeting.
 	if current_act == 1 and prog["done"] >= prog["total"] and prog["total"] > 0:
 		current_act = 2
+		act2_phase = 0
+		act2_phase_played_today = false
 		emit_signal("act_changed", current_act, get_act_title())
+
+
+## Act 2 helpers
+func get_act2_phase_name() -> String:
+	if act2_phase >= 0 and act2_phase < ACT2_PHASE_NAMES.size():
+		return ACT2_PHASE_NAMES[act2_phase]
+	return "Completed"
+
+
+func advance_act2_phase() -> void:
+	act2_phase_played_today = true
+	if current_act != 2:
+		return
+	act2_phase += 1
+	if act2_phase >= ACT2_PHASE_NAMES.size():
+		current_act = 3
+		emit_signal("act_changed", current_act, get_act_title())
+
+
+## Strength discovery helpers
+func discover_skill(observer_id: String, target_id: String, skill_name: String) -> bool:
+	if target_id.is_empty() or skill_name.is_empty():
+		return false
+	if not discovered_skills.has(target_id):
+		discovered_skills[target_id] = []
+	var list: Array = discovered_skills[target_id]
+	var already_known := list.has(skill_name)
+	if not already_known:
+		list.append(skill_name)
+	emit_signal("skill_discovered", observer_id, target_id, skill_name)
+	return not already_known
+
+
+func set_business_idea(idea_id: String) -> void:
+	business_idea = idea_id
+	emit_signal("business_idea_selected", idea_id)
+
+
+func get_business_idea_title() -> String:
+	return BUSINESS_IDEAS.get(business_idea, "Undecided")
 
 
 ## Applies stat deltas (energy, stress, money, grades) to a character safely.

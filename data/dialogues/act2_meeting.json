@@ -1,0 +1,378 @@
+{
+  "id": "act2_meeting",
+  "title": "Act 2 • Campus Hackathon Courtyard",
+  "start_node": "day_a_start",
+  "nodes": {
+    "day_a_start": {
+      "speaker_id": "",
+      "speaker": "Narrator",
+      "text": "Day A — Arrival at the Campus Fest Hackathon Courtyard. 12 strangers walk in, each carrying their own ego, dreams, and quirks.",
+      "next": "da_hari_1"
+    },
+    "da_hari_1": {
+      "speaker_id": "hari",
+      "speaker": "Hari",
+      "text": "*Adjusts collar* Naan pathukuren! Indha hackathon-la namma table dhan center-la irukanum. Yaar leader-nu already obvious.",
+      "next": "da_ruthra_1"
+    },
+    "da_ruthra_1": {
+      "speaker_id": "ruthra",
+      "speaker": "Ruthra",
+      "text": "*Whispers to his laptop* Please work da... Code compile aana podhum. Indha loud speeches-ku naan varala.",
+      "next": "da_thiro_1"
+    },
+    "da_thiro_1": {
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
+      "text": "*Squints at the stage banner* Comic Sans on a tech fest poster?! Aesthetic illana enaku pidikadhu. En kannu valikudhu.",
+      "next": "da_krishna_1"
+    },
+    "da_krishna_1": {
+      "speaker_id": "krishna",
+      "speaker": "Krishna",
+      "text": "*Pulls out a credit card at the ₹10 tea counter* Anna, tea-ku card swipe machine irukaa? Money problem illa, purpose dhan venum...",
+      "next": "da_dharani_1"
+    },
+    "da_dharani_1": {
+      "speaker_id": "dharani",
+      "speaker": "Dharani",
+      "text": "Dei machi! ₹10 tea-ku Amex card-aa machi? Tension aagadha machi, halwa sapdu—naan cash kudukkuren!",
+      "next": "da_pranesh_1"
+    },
+    "da_pranesh_1": {
+      "speaker_id": "pranesh",
+      "speaker": "Pranesh",
+      "text": "*Checks snack box* Samosa ₹12, 40 grams—per bite ₹3 aagudhu. Budget-la irukaa? Illana vendam.",
+      "next": "da_choice_1"
+    },
+    "da_choice_1": {
+      "speaker_id": "hari",
+      "speaker": "Hari",
+      "text": "First impression time! Table-la oru argument already start aagudhu—epdi react panradhu?",
+      "choices": [
+        {
+          "text": "Laugh with Dharani & Krishna over the tea stall moment and welcome everyone.",
+          "next": "da_warm_end",
+          "effects": {
+            "stats": {"stress": -6},
+            "skills": {"communication": 2},
+            "relationships": [
+              {"target": "dharani", "delta": 10, "mutual": true},
+              {"target": "krishna", "delta": 10, "mutual": true}
+            ],
+            "discover_skills": [
+              {"target": "dharani", "skill": "communication"},
+              {"target": "thiro", "skill": "design"}
+            ],
+            "flags": {
+              "met_dharani": true,
+              "met_krishna": true,
+              "met_thiro": true,
+              "first_impression_dharani_krishna": "clicked"
+            }
+          }
+        },
+        {
+          "text": "Tell Ruthra to stop hiding behind his laptop and join the main table.",
+          "next": "da_clash_end",
+          "effects": {
+            "stats": {"stress": 5},
+            "skills": {"leadership": 2},
+            "relationships": [
+              {"target": "ruthra", "delta": -8, "mutual": true},
+              {"target": "thiro", "delta": -5, "mutual": false}
+            ],
+            "discover_skills": [
+              {"target": "ruthra", "skill": "tech"}
+            ],
+            "flags": {
+              "met_ruthra": true,
+              "first_impression_hari_ruthra": "clashed"
+            }
+          }
+        }
+      ]
+    },
+    "da_warm_end": {
+      "speaker_id": "dharani",
+      "speaker": "Dharani",
+      "text": "Super machi! At least tea table-la oru vibe set aayiduchu. Aana tomorrow actual hackathon start aagum!",
+      "next": ""
+    },
+    "da_clash_end": {
+      "speaker_id": "ruthra",
+      "speaker": "Ruthra",
+      "text": "I don't take orders from strangers. En code pesum, tomorrow paapom.",
+      "next": ""
+    },
+
+    "day_b_start": {
+      "speaker_id": "",
+      "speaker": "Narrator",
+      "text": "Day B — First Conversations & Crisis! Just before team registration closes, the college fest portal & Wi-Fi crash!",
+      "next": "db_parani_1"
+    },
+    "db_parani_1": {
+      "speaker_id": "parani",
+      "speaker": "Parani",
+      "text": "*Hand gestures flying* Listen everyone! 3-point plan: stay calm, form one line, and let us fix it! Story nalla irundha ellam sell aagum!",
+      "next": "db_harris_1"
+    },
+    "db_harris_1": {
+      "speaker_id": "harris",
+      "speaker": "Harris",
+      "text": "*Waves 7 notebooks* Machan, idhu next unicorn da! Let's build a backup portal right now—wait, which notebook did I write the idea in?",
+      "next": "db_shyam_1"
+    },
+    "db_shyam_1": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Oru chinna side-hustle iruku bro! ₹50 per person kudutha en 5G hotspot password tharen!",
+      "next": "db_sri_1"
+    },
+    "db_sri_1": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "*Sips filter coffee calmly* Calm-aa irunga, next move yosippom. Shyam, charging classmates during a crisis will make everyone hate us.",
+      "next": "db_guru_1"
+    },
+    "db_guru_1": {
+      "speaker_id": "guru",
+      "speaker": "Guru",
+      "text": "*Color-coding error logs with 4 highlighters* Syllabus mudichitu pesalam... aana indha server error-la 3 red flags iruku!",
+      "next": "db_darshan_1"
+    },
+    "db_darshan_1": {
+      "speaker_id": "darshan",
+      "speaker": "Darshan",
+      "text": "*Checks his palm vocabulary notes* Kashtam paravala, try pannuvom. Router 'ethernet' cable loose-aa iruku... adhan portal down!",
+      "next": "db_choice_1"
+    },
+    "db_choice_1": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "The portal needs both a quick tech fix and crowd control. Who do we back right now?",
+      "choices": [
+        {
+          "text": "Pair Ruthra & Darshan on the router/code fix, and let Parani handle the crowd.",
+          "next": "db_team_click",
+          "effects": {
+            "stats": {"energy": -8, "stress": -6},
+            "skills": {"leadership": 2},
+            "relationships": [
+              {"target": "darshan", "delta": 10, "mutual": true},
+              {"target": "parani", "delta": 10, "mutual": true},
+              {"target": "shyam", "delta": -6, "mutual": false}
+            ],
+            "discover_skills": [
+              {"target": "darshan", "skill": "tech"},
+              {"target": "parani", "skill": "marketing"},
+              {"target": "guru", "skill": "finance"},
+              {"target": "sri", "skill": "leadership"}
+            ],
+            "flags": {
+              "met_darshan": true,
+              "met_parani": true,
+              "met_guru": true,
+              "met_sri": true,
+              "first_impression_parani_thiro": "clicked",
+              "first_impression_sri_shyam": "clashed"
+            }
+          }
+        },
+        {
+          "text": "Back Shyam's paid hotspot hustle and let Harris pitch wild backup ideas.",
+          "next": "db_hustle_clash",
+          "effects": {
+            "stats": {"money": -50, "stress": 6},
+            "skills": {"marketing": 2},
+            "relationships": [
+              {"target": "shyam", "delta": 10, "mutual": true},
+              {"target": "harris", "delta": 8, "mutual": true},
+              {"target": "pranesh", "delta": -8, "mutual": true}
+            ],
+            "discover_skills": [
+              {"target": "shyam", "skill": "finance"},
+              {"target": "harris", "skill": "marketing"},
+              {"target": "pranesh", "skill": "finance"}
+            ],
+            "flags": {
+              "met_shyam": true,
+              "met_harris": true,
+              "met_pranesh": true,
+              "first_impression_shyam_pranesh": "clashed",
+              "first_impression_guru_darshan": "clicked"
+            }
+          }
+        }
+      ]
+    },
+    "db_team_click": {
+      "speaker_id": "ruthra",
+      "speaker": "Ruthra",
+      "text": "Darshan spotted the hardware fault faster than anyone. Maybe... working with the right people isn't terrible.",
+      "next": "db_end"
+    },
+    "db_hustle_clash": {
+      "speaker_id": "pranesh",
+      "speaker": "Pranesh",
+      "text": "₹50 per student waste! Aana at least portal-a epdiyavadhu submit pannitom. Next time proper budget poduvom.",
+      "next": "db_end"
+    },
+    "db_end": {
+      "speaker_id": "parani",
+      "speaker": "Parani",
+      "text": "Portal back online! Judges loved how all 12 of us jumped in. Tomorrow final round—let's form one real startup team!",
+      "next": ""
+    },
+
+    "day_c_start": {
+      "speaker_id": "",
+      "speaker": "Narrator",
+      "text": "Day C — Team Forming! All 12 students gather around the canteen courtyard table after the hackathon.",
+      "next": "dc_hari_2"
+    },
+    "dc_hari_2": {
+      "speaker_id": "hari",
+      "speaker": "Hari",
+      "text": "*Adjusts collar, then smiles* Naan pathukuren nu solla maaten—'Namma pathukuvom!' All 12 of us together are unstoppable.",
+      "next": "dc_guru_2"
+    },
+    "dc_guru_2": {
+      "speaker_id": "guru",
+      "speaker": "Guru",
+      "text": "First time syllabus-ku veliya oru risk edukka aasaiya iruku. En notes-la namma 12 peru strengths-um fit aagudhu!",
+      "next": "dc_thiro_2"
+    },
+    "dc_thiro_2": {
+      "speaker_id": "thiro",
+      "speaker": "Thiro",
+      "text": "Design naan pathukuren—strictly zero Comic Sans. Ruthra-oda code-um en UI-um serndha semma product varum.",
+      "next": "dc_ruthra_2"
+    },
+    "dc_ruthra_2": {
+      "speaker_id": "ruthra",
+      "speaker": "Ruthra",
+      "text": "Agreed. Aana scope creep panna koodadhu, Harris—no 7 notebooks at once.",
+      "next": "dc_harris_2"
+    },
+    "dc_harris_2": {
+      "speaker_id": "harris",
+      "speaker": "Harris",
+      "text": "Deal machan! Only ONE notebook today—and this one is actually the next unicorn da!",
+      "next": "dc_krishna_2"
+    },
+    "dc_krishna_2": {
+      "speaker_id": "krishna",
+      "speaker": "Krishna",
+      "text": "Seed money naan support panren—aana enakkum real work venum. No sitting on the sidelines!",
+      "next": "dc_pranesh_2"
+    },
+    "dc_pranesh_2": {
+      "speaker_id": "pranesh",
+      "speaker": "Pranesh",
+      "text": "Every rupee track pannuvom Krishna. Profit vandha ellarukum fair share!",
+      "next": "dc_darshan_2"
+    },
+    "dc_darshan_2": {
+      "speaker_id": "darshan",
+      "speaker": "Darshan",
+      "text": "Ground-level delivery, vendor talks—naan iruken. Kashtam paravala, namma jeippom!",
+      "next": "dc_shyam_2"
+    },
+    "dc_shyam_2": {
+      "speaker_id": "shyam",
+      "speaker": "Shyam",
+      "text": "Day 1-lendhe sales kondu varadhu en poruppu bro! Parani-um naanum campus full-aa reach aaguvom.",
+      "next": "dc_parani_2"
+    },
+    "dc_parani_2": {
+      "speaker_id": "parani",
+      "speaker": "Parani",
+      "text": "100%! Namma brand name: UNITARYX! 12 minds, 1 startup!",
+      "next": "dc_dharani_2"
+    },
+    "dc_dharani_2": {
+      "speaker_id": "dharani",
+      "speaker": "Dharani",
+      "text": "UNITARYX machi! Sound-ey mass-aa iruku machi! Seri Sri, final decision—enna business start panrom?",
+      "next": "dc_sri_2"
+    },
+    "dc_sri_2": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "We have 3 strong ideas on the table. Each uses different skills from our 12-member team. Let's pick our first startup!",
+      "choices": [
+        {
+          "text": "Campus Food & Chai Delivery App (Needs Tech, Marketing, Finance)",
+          "next": "dc_idea_food",
+          "effects": {
+            "stats": {"stress": -5},
+            "relationships": [
+              {"target": "ruthra", "delta": 8, "mutual": true},
+              {"target": "pranesh", "delta": 8, "mutual": true}
+            ],
+            "discover_skills": [
+              {"target": "hari", "skill": "leadership"},
+              {"target": "krishna", "skill": "finance"}
+            ],
+            "set_business_idea": "food_delivery",
+            "flags": {"act2_team_formed": true}
+          }
+        },
+        {
+          "text": "Campus Second-Hand & Notes Marketplace (Needs Design, Tech, Hustle)",
+          "next": "dc_idea_market",
+          "effects": {
+            "stats": {"stress": -5},
+            "relationships": [
+              {"target": "thiro", "delta": 8, "mutual": true},
+              {"target": "shyam", "delta": 8, "mutual": true}
+            ],
+            "discover_skills": [
+              {"target": "hari", "skill": "leadership"},
+              {"target": "krishna", "skill": "marketing"}
+            ],
+            "set_business_idea": "campus_marketplace",
+            "flags": {"act2_team_formed": true}
+          }
+        },
+        {
+          "text": "College Event & Fest Management Startup (Needs Leadership, Comms, Design)",
+          "next": "dc_idea_events",
+          "effects": {
+            "stats": {"stress": -5},
+            "relationships": [
+              {"target": "parani", "delta": 8, "mutual": true},
+              {"target": "sri", "delta": 8, "mutual": true}
+            ],
+            "discover_skills": [
+              {"target": "hari", "skill": "leadership"},
+              {"target": "krishna", "skill": "communication"}
+            ],
+            "set_business_idea": "event_management",
+            "flags": {"act2_team_formed": true}
+          }
+        }
+      ]
+    },
+    "dc_idea_food": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Campus Food & Chai Delivery App it is! Ruthra builds the backend, Pranesh sets delivery margins, and Darshan + Shyam run hostel logistics!",
+      "next": ""
+    },
+    "dc_idea_market": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "Campus Second-Hand & Notes Marketplace it is! Thiro designs the storefront, Guru curates study packs, and Shyam drives campus listings!",
+      "next": ""
+    },
+    "dc_idea_events": {
+      "speaker_id": "sri",
+      "speaker": "Sri",
+      "text": "College Event & Fest Management Startup it is! Hari & Sri lead operations, Parani & Dharani own stage & promos, and Thiro runs visual branding!",
+      "next": ""
+    }
+  }
+}

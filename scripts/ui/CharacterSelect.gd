@@ -40,8 +40,16 @@ func _refresh_banner() -> void:
 			prog["done"],
 			prog["total"]
 		]
+	elif GameState.current_act == 2:
+		day_act_label.text = "Day %d  |  %s • %s (%d/3)" % [
+			GameState.current_day,
+			GameState.get_act_title(),
+			GameState.get_act2_phase_name(),
+			mini(GameState.act2_phase + 1, 3)
+		]
 	else:
-		day_act_label.text = "Day %d  |  %s" % [GameState.current_day, GameState.get_act_title()]
+		var idea_suffix := " • %s" % GameState.get_business_idea_title() if not GameState.business_idea.is_empty() else ""
+		day_act_label.text = "Day %d  |  %s%s" % [GameState.current_day, GameState.get_act_title(), idea_suffix]
 
 
 func _populate_character_cards() -> void:

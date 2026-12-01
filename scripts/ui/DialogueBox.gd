@@ -2,6 +2,7 @@ extends Control
 ## Visual-novel style DialogueBox with typewriter effect, speaker portraits, and conditional choices.
 
 signal dialogue_finished(dialogue_id: String, effect_logs: Array[String])
+signal node_changed(speaker_id: String, speaker_name: String)
 
 const CHARS_PER_SECOND := 50.0
 
@@ -44,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Starts playing a dialogue JSON by ID for the given active character.
-func start_dialogue(dialogue_id: String, actor_id: String = "") -> void:
+func start_dialogue(dialogue_id: String, actor_id: String = "", override_start_node: String = "") -> void:
 	_dialogue_id = dialogue_id
 	_actor_id = actor_id if not actor_id.is_empty() else GameState.selected_character_id
 	_accumulated_logs.clear()
@@ -56,7 +57,8 @@ func start_dialogue(dialogue_id: String, actor_id: String = "") -> void:
 
 	scene_title_label.text = _dialogue_data.get("title", "")
 	DialogueManager.emit_signal("dialogue_started", _dialogue_id)
-	_show_node(_dialogue_data.get("start_node", "start"))
+	var first_node: String = override_start_node if not override_start_node.is_empty() else _dialogue_data.get("start_node", "start")
+	_show_node(first_node)
 
 
 func _show_node(node_id: String) -> void:
@@ -72,6 +74,7 @@ func _show_node(node_id: String) -> void:
 
 	_update_portrait(speaker_id, speaker_name)
 	speaker_label.text = speaker_name
+	emit_signal("node_changed", speaker_id, speaker_name)
 
 	dialogue_text.text = node.get("text", "")
 	dialogue_text.visible_characters = 0

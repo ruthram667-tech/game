@@ -117,4 +117,19 @@ func apply_effects(effects: Dictionary, actor_id: String) -> Array[String]:
 		for flag_name in flags_dict:
 			GameState.set_flag(String(flag_name), flags_dict[flag_name])
 
+	if effects.has("discover_skills"):
+		for disc in effects["discover_skills"]:
+			var target_id: String = disc.get("target", "")
+			var skill_name: String = disc.get("skill", "")
+			if not target_id.is_empty() and not skill_name.is_empty():
+				GameState.discover_skill(actor_id, target_id, skill_name)
+				var target_char := GameState.get_character(target_id)
+				var target_name: String = target_char.get("name", target_id)
+				logs.append("Discovered %s's %s skill" % [target_name, skill_name.capitalize()])
+
+	if effects.has("set_business_idea"):
+		var idea_id: String = String(effects["set_business_idea"])
+		GameState.set_business_idea(idea_id)
+		logs.append("Business Idea: %s" % GameState.get_business_idea_title())
+
 	return logs

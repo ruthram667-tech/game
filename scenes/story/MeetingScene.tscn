@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story/MeetingScene.gd" id="1_meeting"]
+
+[node name="MeetingScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_meeting")
+
+[node name="CourtyardBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105, 0.125, 0.21, 1)
+
+[node name="StageAccentBar" type="ColorRect" parent="CourtyardBackground"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+color = Color(0.06, 0.07, 0.13, 0.92)
+
+[node name="TopMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 360.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 32
+
+[node name="StageVBox" type="VBoxContainer" parent="TopMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderHBox" type="HBoxContainer" parent="TopMargin/StageVBox"]
+layout_mode = 2
+
+[node name="LocationBanner" type="Label" parent="TopMargin/StageVBox/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 22
+text = "📍 Campus Fest Hackathon Courtyard  •  Day A: Arrival"
+
+[node name="PlayingAsLabel" type="Label" parent="TopMargin/StageVBox/HeaderHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Playing as: Hari"
+horizontal_alignment = 2
+
+[node name="DiscoveryPopup" type="PanelContainer" parent="TopMargin/StageVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DiscoveryMargin" type="MarginContainer" parent="TopMargin/StageVBox/DiscoveryPopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="DiscoveryLabel" type="Label" parent="TopMargin/StageVBox/DiscoveryPopup/DiscoveryMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.95, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+text = "🔍 Hari noticed Ruthra's Tech skill!"
+
+[node name="CastGrid" type="GridContainer" parent="TopMargin/StageVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 6

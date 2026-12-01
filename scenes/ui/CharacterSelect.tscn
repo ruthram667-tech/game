@@ -1,0 +1,182 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CharacterSelect.gd" id="1_charsel"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_charsel")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.086, 0.094, 0.165, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBanner" type="PanelContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+
+[node name="BannerHBox" type="HBoxContainer" parent="MainMargin/RootVBox/TopBanner"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MainMargin/RootVBox/TopBanner/BannerHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "UNITARYX — Choose Today's Character"
+
+[node name="DayActLabel" type="Label" parent="MainMargin/RootVBox/TopBanner/BannerHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 20
+text = "Day 1  |  Act 1: Strangers"
+horizontal_alignment = 2
+
+[node name="ContentHBox" type="HBoxContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="RosterScroll" type="ScrollContainer" parent="MainMargin/RootVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.15
+
+[node name="CharacterGrid" type="GridContainer" parent="MainMargin/RootVBox/ContentHBox/RosterScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="InspectorPanel" type="PanelContainer" parent="MainMargin/RootVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="InspectorScroll" type="ScrollContainer" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel"]
+layout_mode = 2
+
+[node name="InspectorVBox" type="VBoxContainer" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HeaderHBox" type="HBoxContainer" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PortraitBadge" type="ColorRect" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox/HeaderHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.9, 0.22, 0.27, 1)
+
+[node name="PortraitInitial" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox/HeaderHBox/PortraitBadge"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 34
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleMeta" type="VBoxContainer" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharNameLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox/HeaderHBox/TitleMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Arjun"
+
+[node name="CharSubLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox/HeaderHBox/TitleMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "The Leader • Chennai"
+
+[node name="TaglineLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 15
+text = "\"Naan pathukuren!\""
+autowrap_mode = 3
+
+[node name="BackstoryLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Backstory..."
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.9, 0.78, 1)
+theme_override_font_sizes/font_size = 14
+text = "Energy: 90 | Stress: 25 | Money: ₹3500 | Grades: 74%"
+autowrap_mode = 3
+
+[node name="SkillsHeader" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Skills"
+
+[node name="SkillsContainer" type="VBoxContainer" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ScheduleHeader" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Daily Schedule"
+
+[node name="ScheduleLabel" type="Label" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.85, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "Morning: ..."
+autowrap_mode = 3
+
+[node name="StartDayButton" type="Button" parent="MainMargin/RootVBox/ContentHBox/InspectorPanel/InspectorScroll/InspectorVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Start Day as Arjun"

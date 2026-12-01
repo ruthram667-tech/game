@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#1a1b2e"/>
+  <rect x="8" y="8" width="112" height="112" rx="16" fill="none" stroke="#f5a623" stroke-width="4"/>
+  <text x="64" y="78" font-family="Arial, sans-serif" font-size="60" font-weight="bold" fill="#f5a623" text-anchor="middle">U</text>
+</svg>

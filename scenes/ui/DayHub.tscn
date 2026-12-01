@@ -1,0 +1,175 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/DayHub.gd" id="1_dayhub"]
+
+[node name="DayHub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dayhub")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.075, 0.086, 0.145, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopHUD" type="PanelContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+
+[node name="HUDHBox" type="HBoxContainer" parent="MainMargin/RootVBox/TopHUD"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CharacterBadge" type="Label" parent="MainMargin/RootVBox/TopHUD/HUDHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Arjun — The Leader"
+
+[node name="DayTimeLabel" type="Label" parent="MainMargin/RootVBox/TopHUD/HUDHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 18
+text = "Day 1  •  Morning  •  Act 1: Strangers"
+horizontal_alignment = 2
+
+[node name="StatsBar" type="PanelContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+
+[node name="StatsHBox" type="HBoxContainer" parent="MainMargin/RootVBox/StatsBar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="EnergyLabel" type="Label" parent="MainMargin/RootVBox/StatsBar/StatsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "⚡ Energy: 90/100"
+
+[node name="StressLabel" type="Label" parent="MainMargin/RootVBox/StatsBar/StatsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "😰 Stress: 25/100"
+
+[node name="MoneyLabel" type="Label" parent="MainMargin/RootVBox/StatsBar/StatsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "💰 Money: ₹3500"
+
+[node name="GradesLabel" type="Label" parent="MainMargin/RootVBox/StatsBar/StatsHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "📚 Grades: 74%"
+
+[node name="CenterHBox" type="HBoxContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="ScenePanel" type="PanelContainer" parent="MainMargin/RootVBox/CenterHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+
+[node name="SceneVBox" type="VBoxContainer" parent="MainMargin/RootVBox/CenterHBox/ScenePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LocationLabel" type="Label" parent="MainMargin/RootVBox/CenterHBox/ScenePanel/SceneVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 0.98, 1)
+theme_override_font_sizes/font_size = 22
+text = "📍 Hostel Block A"
+
+[node name="ActivityLabel" type="Label" parent="MainMargin/RootVBox/CenterHBox/ScenePanel/SceneVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Scheduled activity..."
+autowrap_mode = 3
+
+[node name="ActionsHeader" type="Label" parent="MainMargin/RootVBox/CenterHBox/ScenePanel/SceneVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.65, 0.14, 1)
+theme_override_font_sizes/font_size = 15
+text = "Choose an Action for this Time Slot:"
+
+[node name="ActionsVBox" type="VBoxContainer" parent="MainMargin/RootVBox/CenterHBox/ScenePanel/SceneVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="LogPanel" type="PanelContainer" parent="MainMargin/RootVBox/CenterHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LogVBox" type="VBoxContainer" parent="MainMargin/RootVBox/CenterHBox/LogPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LogTitle" type="Label" parent="MainMargin/RootVBox/CenterHBox/LogPanel/LogVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Daily Journal"
+
+[node name="LogOutput" type="RichTextLabel" parent="MainMargin/RootVBox/CenterHBox/LogPanel/LogVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Day started!"
+
+[node name="BottomBar" type="HBoxContainer" parent="MainMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="MainMargin/RootVBox/BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+text = "← Character Select"
+
+[node name="Spacer" type="Control" parent="MainMargin/RootVBox/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NextSlotButton" type="Button" parent="MainMargin/RootVBox/BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Skip / Next Time Slot →"
